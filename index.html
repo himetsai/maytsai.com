@@ -3,278 +3,150 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
     <title>May Tsai</title>
+
     <style>
+      * {
+        box-sizing: border-box;
+      }
+
       body {
-        background: url("background.jpg") center / cover no-repeat fixed;
-        font-family: "Comic Sans MS", "Comic Sans", cursive;
-        text-align: center;
         margin: 0;
-        padding: 40px 20px;
-        min-height: 100vh;
-        overflow-x: hidden;
+        background-color: #faf9f6;
+        color: #2f2f2f;
+        font-family: Arial, sans-serif;
       }
 
-      .container {
-        max-width: 800px;
+      header {
+        max-width: 1000px;
         margin: 0 auto;
+        padding: 30px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
       }
 
-      h1 {
-        font-size: 80px;
-        color: white;
-        text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
-        margin-bottom: 10px;
-        font-weight: bold;
-        letter-spacing: 2px;
+      .site-name {
         font-family: Georgia, serif;
+        font-size: 24px;
+        font-weight: normal;
+        margin: 0;
       }
 
-      .subtitle {
-        font-size: 32px;
-        color: #ffd700;
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-        margin-bottom: 30px;
-        font-style: italic;
-      }
-
-      .profile-pic-container {
-        display: inline-block;
-        position: relative;
-        padding: 25px;
-        background: linear-gradient(
-          145deg,
-          #ffed4e 0%,
-          #ffd700 20%,
-          #ffb700 40%,
-          #ff8c00 60%,
-          #ffb700 80%,
-          #ffd700 100%
-        );
-        border-radius: 8px;
-        border: 4px solid #b8860b;
-        box-shadow: inset 0 0 0 3px #d4af37, inset 0 0 0 6px #ffd700,
-          inset 0 4px 8px rgba(255, 255, 255, 0.5),
-          inset 0 -4px 8px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.5),
-          0 5px 15px rgba(0, 0, 0, 0.3);
-        margin: 20px 0;
-      }
-
-      .profile-pic-container::before {
-        content: "";
-        position: absolute;
-        top: 8px;
-        left: 8px;
-        right: 8px;
-        bottom: 8px;
-        border: 2px solid rgba(255, 255, 255, 0.4);
-        border-radius: 4px;
-        pointer-events: none;
-      }
-
-      .profile-pic-container::after {
-        content: "";
-        position: absolute;
-        top: 15px;
-        left: 15px;
-        right: 15px;
-        bottom: 15px;
-        border: 1px solid rgba(0, 0, 0, 0.2);
-        border-radius: 2px;
-        pointer-events: none;
-      }
-
-      .profile-pic {
-        width: 350px;
-        height: auto;
-        display: block;
-        border-radius: 2px;
-        border: 2px solid #8b7355;
-      }
-
-      .story-text {
-        font-size: 20px;
-        color: white;
-        padding: 30px 20px;
-        line-height: 1.8;
-        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
-      }
-
-      .donate-button {
-        display: inline-block;
-        background: linear-gradient(
-          to bottom,
-          #ff6b6b 0%,
-          #ee5a5a 45%,
-          #c92a2a 55%,
-          #a61e1e 100%
-        );
-        color: white;
-        font-size: 36px;
-        font-weight: bold;
-        padding: 25px 80px;
+      nav a {
+        color: #2f2f2f;
         text-decoration: none;
-        border-radius: 15px;
-        border: 3px solid #8b0000;
-        box-shadow: 0 8px 0 #8b0000, 0 12px 20px rgba(0, 0, 0, 0.4),
-          inset 0 2px 4px rgba(255, 255, 255, 0.3);
-        margin: 30px 0;
-        cursor: pointer;
-        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-        position: relative;
-        transition: all 0.1s;
+        margin-left: 24px;
+        font-size: 15px;
+      }
+
+      nav a:hover {
+        opacity: 0.6;
+      }
+
+      main {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 100px 24px;
+      }
+
+      .intro {
+        max-width: 700px;
+      }
+
+      .intro h1 {
         font-family: Georgia, serif;
+        font-size: 64px;
+        font-weight: normal;
+        line-height: 1.1;
+        margin: 0 0 24px;
       }
 
-      .donate-button::before {
-        content: "";
-        position: absolute;
-        top: 8px;
-        left: 20px;
-        right: 20px;
-        height: 15px;
-        background: rgba(255, 255, 255, 0.3);
-        border-radius: 50%;
-        filter: blur(8px);
+      .intro p {
+        font-size: 20px;
+        line-height: 1.7;
+        color: #666;
       }
 
-      .donate-button:hover {
-        background: linear-gradient(
-          to bottom,
-          #ff7b7b 0%,
-          #ff6a6a 45%,
-          #d93a3a 55%,
-          #b62e2e 100%
-        );
-        transform: translateY(2px);
-        box-shadow: 0 6px 0 #8b0000, 0 10px 15px rgba(0, 0, 0, 0.4),
-          inset 0 2px 4px rgba(255, 255, 255, 0.3);
+      .section {
+        margin-top: 120px;
       }
 
-      .donate-button:active {
-        transform: translateY(8px);
-        box-shadow: 0 2px 0 #8b0000, 0 4px 8px rgba(0, 0, 0, 0.4),
-          inset 0 2px 4px rgba(255, 255, 255, 0.3);
+      .section h2 {
+        font-family: Georgia, serif;
+        font-size: 32px;
+        font-weight: normal;
       }
 
-      .thank-you {
-        color: white;
-        font-size: 18px;
-        font-style: italic;
-        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
-        margin-top: 20px;
+      footer {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 40px 24px;
+        border-top: 1px solid #ddd;
+        color: #777;
+        font-size: 14px;
       }
 
-      @media (max-width: 768px) {
-        body {
-          padding: 20px 15px;
-          font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive;
+      @media (max-width: 700px) {
+        header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 20px;
         }
 
-        h1 {
-          font-size: 48px;
-          letter-spacing: 1px;
+        nav a {
+          margin-left: 0;
+          margin-right: 18px;
         }
 
-        .subtitle {
-          font-size: 22px;
-          margin-bottom: 20px;
+        main {
+          padding-top: 60px;
         }
 
-        .profile-pic-container {
-          padding: 15px;
-          margin: 20px auto;
-          display: inline-block;
-          max-width: 90%;
+        .intro h1 {
+          font-size: 44px;
         }
 
-        .profile-pic {
-          width: 280px;
-          max-width: 100%;
-        }
-
-        .story-text {
+        .intro p {
           font-size: 18px;
-          padding: 20px 15px;
-          line-height: 1.6;
-        }
-
-        .donate-button {
-          font-size: 28px;
-          padding: 20px 50px;
-          margin: 20px 0;
-        }
-
-        .thank-you {
-          font-size: 16px;
-        }
-      }
-
-      @media (max-width: 480px) {
-        body {
-          padding: 15px 10px;
-        }
-
-        h1 {
-          font-size: 36px;
-          letter-spacing: 0;
-        }
-
-        .subtitle {
-          font-size: 18px;
-          margin-bottom: 15px;
-        }
-
-        .profile-pic-container {
-          padding: 12px;
-          margin: 15px auto;
-          display: inline-block;
-          max-width: 95%;
-        }
-
-        .profile-pic {
-          width: 240px;
-          max-width: 100%;
-        }
-
-        .story-text {
-          font-size: 16px;
-          padding: 15px 10px;
-        }
-
-        .donate-button {
-          font-size: 24px;
-          padding: 18px 40px;
-          margin: 15px 0;
         }
       }
     </style>
   </head>
+
   <body>
-    <div class="container">
-      <h1>May Tsai</h1>
-      <div class="subtitle">Secretary & Social Butterfly</div>
-      <div class="profile-pic-container">
-        <img src="may.jpeg" alt="Photo of May" class="profile-pic" />
-      </div>
-      <div class="story-text">
+    <header>
+      <p class="site-name">May Tsai</p>
+
+      <nav>
+        <a href="#">Thoughts</a>
+        <a href="#">Exchange</a>
+        <a href="#">Travel</a>
+        <a href="#">Notes</a>
+        <a href="#">About</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro">
+        <h1>Notes from a life in progress.</h1>
+
         <p>
-          My name is May. I am the Secretary of the Surfing Club in NTU, though
-          I don't really know how to surf. Before this I was the Vice President
-          of the Lihu Elementary School Choir, but I also didn't sing well. 
+          A place for stories, thoughts, travels, and little things I want to
+          remember.
         </p>
-        <p>
-          Outside of school, I'm a Content Creator on Musical.ly. DM for videos or collabs.
-        </p>
-        <p>
-          Please follow my instagram by clicking the button below. I really need more
-          followers.
-        </p>
-      </div>
-      <a href="https://www.instagram.com/xxmaytsaixx/" class="donate-button"
-        >Click Here<br />to Follow</a
-      >
-      <p class="thank-you"><em>Thank you for your support.</em></p>
-    </div>
+      </section>
+
+      <section class="section">
+        <h2>Recent writings</h2>
+
+        <p>Something will live here soon.</p>
+      </section>
+    </main>
+
+    <footer>
+      © May Tsai
+    </footer>
   </body>
 </html>
