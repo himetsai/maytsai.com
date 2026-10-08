@@ -98,6 +98,59 @@ a {
   display: block;
 }
 
+/* POST */
+
+.post {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.post-header {
+  margin-bottom: 50px;
+}
+
+.post-meta {
+  margin: 0 0 16px;
+
+  color: var(--muted);
+
+  font-family: var(--serif);
+  font-size: 14px;
+  font-style: italic;
+}
+
+.post-header h1 {
+  margin: 0 0 18px;
+}
+
+.post-description {
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.post-content {
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.post-content p {
+  margin: 0 0 24px;
+}
+
+.post-content img {
+  width: 100%;
+  margin: 40px 0 12px;
+}
+
+.post-content h2 {
+  margin-top: 55px;
+  margin-bottom: 18px;
+}
+
 /* FOOTER */
 
 .site-footer {
