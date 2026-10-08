@@ -145,7 +145,25 @@
 
         font-size: 17px;
         line-height: 1.8;
-      }
+      }/* =========================
+   LANDING
+   ========================= */
+
+.landing {
+  min-height: calc(100vh - 100px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px 0 80px;
+}
+
+.landing-art {
+  width: min(900px, 90%);
+  height: auto;
+  display: block;
+}
 
       /* =========================
          SECTIONS
@@ -212,7 +230,14 @@
           flex-direction: column;
           align-items: flex-start;
           gap: 22px;
-        }
+        }.landing {
+  min-height: calc(100vh - 120px);
+  padding: 30px 0 60px;
+}
+
+.landing-art {
+  width: 95%;
+}
 
         nav {
           width: 100%;
@@ -271,18 +296,13 @@
     </header>
 
     <main>
-      <section class="hero">
-        <div class="hero-content">
-          <p class="eyebrow">A personal journal</p>
-
-          <h1>Notes from a life in progress.</h1>
-
-          <p class="hero-description">
-            Stories, places, photographs, thoughts, and little things I want
-            to remember.
-          </p>
-        </div>
-      </section>
+      <section class="landing">
+  <img
+    src="may-was-here-1.png"
+    alt="May Tsai was here."
+    class="landing-art"
+  />
+</section>
 
       <section class="section">
         <p class="section-label">Recent writings</p>
