@@ -1,0 +1,10 @@
+title: May Tsai
+description: Stories, photographs, thoughts, and little things worth keeping.
+url: "https://maytsai.com"
+
+markdown: kramdown
+permalink: /:categories/:year/:month/:day/:title/
+
+collections:
+  posts:
+    output: true
