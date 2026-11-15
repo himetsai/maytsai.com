@@ -8,3 +8,7 @@ permalink: /:categories/:year/:month/:day/:title/
 collections:
   posts:
     output: true
+
+exclude:
+  - AGENTS.md
+  - DEVLOG.md
