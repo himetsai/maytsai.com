@@ -52,3 +52,32 @@ apply it in the repository and verify the build before resuming navigation work.
 ### Next step
 
 May will review the four file changes before deciding whether to commit.
+
+## 2026-11-15 — Website Foundation v0.1
+
+### Implementation and design decisions
+
+- The homepage and interior layout now use the same navigation and footer
+  includes. Editing either include updates all pages.
+- “May Tsai” links home. The four sections are About, Travel, Exchange, and
+  Notes & Thoughts, in that order. About, Exchange, and Notes & Thoughts each
+  have a title and “Coming soon” so every menu link has a working destination.
+- The homepage keeps its own layout to preserve the “May Tsai was here”
+  artwork, fonts, colors, and spacing. Two small CSS adjustments keep the
+  site name free of an underline and preserve the original footer spacing.
+  Travel continues to use its category listing and existing article layout.
+
+### Test results and review
+
+- Jekyll built successfully. All six page URLs loaded: home, the four sections,
+  and the Rosenlaui article. Checks confirmed the menu order, home links, and
+  the link from Travel to the article.
+- WebKit checks at 320, 390, and 1280 pixels confirmed that the five header
+  links fit and could receive clicks on every page, without horizontal overflow.
+- Opened the local preview in Safari and enabled access over Wi-Fi for iPhone
+  review. The Mac successfully requested the homepage and Travel over its
+  Wi-Fi address.
+- May tested the preview on her iPhone and confirmed that both the desktop
+  and mobile versions worked well. She approved Website Foundation v0.1.
+- Typography, spacing, and other visual refinements are planned for a later
+  design phase.

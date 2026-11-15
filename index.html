@@ -1,3 +1,6 @@
+---
+layout: null
+---
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -65,6 +68,7 @@
       }
 
       .site-name {
+        text-decoration: none;
         margin: 0;
 
         font-family: var(--serif);
@@ -219,6 +223,10 @@
         letter-spacing: 0.04em;
       }
 
+      footer p {
+        margin: 0;
+      }
+
       /* =========================
          MOBILE
          ========================= */
@@ -283,17 +291,7 @@
   </head>
 
   <body>
-    <header>
-      <p class="site-name">May Tsai</p>
-
-      <nav>
-        <a href="#">Thoughts</a>
-        <a href="#">Exchange</a>
-        <a href="#">Travel</a>
-        <a href="#">Notes</a>
-        <a href="#">About</a>
-      </nav>
-    </header>
+    {% include navigation.html %}
 
     <main>
       <section class="landing">
@@ -315,8 +313,6 @@
       </section>
     </main>
 
-    <footer>
-      © May Tsai
-    </footer>
+    {% include footer.html %}
   </body>
 </html>
