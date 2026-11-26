@@ -1,5 +1,6 @@
 ---
-layout: default
+layout: category
+category: exchange
 title: Exchange
 permalink: /exchange/
 ---

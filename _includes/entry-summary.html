@@ -1,0 +1,21 @@
+<article class="post-list-item">
+
+  <p class="post-meta">
+    {% if include.entry.location %}
+      {{ include.entry.location }} ·
+    {% endif %}
+
+    {{ include.entry.date | date: "%d %B %Y" }}
+  </p>
+
+  <h2>
+    <a href="{{ include.entry.url | relative_url }}">
+      {{ include.entry.title }}
+    </a>
+  </h2>
+
+  {% if include.entry.description %}
+    <p>{{ include.entry.description }}</p>
+  {% endif %}
+
+</article>

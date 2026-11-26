@@ -223,6 +223,16 @@ layout: null
         letter-spacing: 0.04em;
       }
 
+      .section .post-list-item + .post-list-item {
+        margin-top: 40px;
+      }
+
+      .section .post-meta {
+        color: var(--muted);
+        font-family: var(--serif);
+        font-style: italic;
+      }
+
       footer p {
         margin: 0;
       }
@@ -305,11 +315,25 @@ layout: null
       <section class="section">
         <p class="section-label">Recent writings</p>
 
-        <h2>Stories will live here.</h2>
+        {% assign featured = site.posts | where: "featured", true | first %}
+        {% if featured %}
+          {% include entry-summary.html entry=featured %}
+        {% endif %}
 
-        <p class="coming-soon">
-          Slowly collecting moments worth keeping.
-        </p>
+        {% assign recent_count = 0 %}
+        {% for post in site.posts %}
+          {% unless post.url == featured.url %}
+            {% include entry-summary.html entry=post %}
+            {% assign recent_count = recent_count | plus: 1 %}
+            {% if recent_count == 2 %}{% break %}{% endif %}
+          {% endunless %}
+        {% endfor %}
+
+        {% if site.posts.size == 0 %}
+          <h2>Stories will live here.</h2>
+          <p class="coming-soon">Slowly collecting moments worth keeping.</p>
+        {% endif %}
+
       </section>
     </main>
 
